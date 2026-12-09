@@ -3,15 +3,30 @@
   <POU Name="MAIN" Id="{da6fa092-ffde-49b2-b102-13e1e49ef32c}" SpecialFunc="None">
     <Declaration><![CDATA[PROGRAM MAIN
 VAR
-	testp01:fb1;
+	p01:fb1;
+	r01:fb_r1;
+	mstations:ARRAY[1..4] OF fbmachining;
+	minslots:ARRAY[1..4] OF shellst;
+	i :INT;
+	
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[testp01(enable:=TRUE, isoutputfull:=FALSE);
+      <ST><![CDATA[p01(enable:=TRUE, isoutputfull:=FALSE);
+r01(enable:=TRUE, targetready:=mstations[r01.targetindex].isready, sourceshell:=p01.outshell);
+IF r01.placedone THEN
+	minslots[r01.placeindex]:=r01.placedshell;
+END_IF;
+FOR i := 1 TO 4 DO
+	mstations[i](enable:=TRUE, isoutputfull:=FALSE, inshell:=minslots[i]);
+END_FOR;
+
 ]]></ST>
     </Implementation>
     <LineIds Name="MAIN">
       <LineId Id="2" Count="0" />
+      <LineId Id="18" Count="3" />
+      <LineId Id="23" Count="3" />
       <LineId Id="7" Count="0" />
     </LineIds>
   </POU>

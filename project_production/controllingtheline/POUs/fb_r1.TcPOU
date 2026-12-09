@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="fb_r1" Id="{609dfdaf-bcc9-44f4-a3cd-93396d4bbb21}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_r1
+VAR_INPUT
+	enable:BOOL;
+	targetready:BOOL;
+	
+END_VAR
+VAR_OUTPUT
+	isbusy:BOOL;
+	targetindex:INT:=1;
+	placedone:BOOL;
+	placeindex:INT;
+	placedshell:shellst;
+	
+END_VAR
+VAR_IN_OUT
+	sourceshell:shellst;
+END_VAR
+VAR
+	movetimer:ton;
+	movetime:TIME:=T#4S;
+	grippershell:shellst;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[placedone:=FALSE;
+IF (NOT grippershell.isvalid) AND enable AND sourceshell.isvalid AND targetready THEN
+	grippershell:=sourceshell;
+	sourceshell.isvalid:=FALSE;
+	
+END_IF;
+movetimer(
+	in:=grippershell.isvalid,
+	pt:=movetime
+);
+isbusy:=movetimer.IN AND (NOT movetimer.Q);
+IF movetimer.Q THEN
+	placedshell:=grippershell;
+	placeindex:=targetindex;
+	placedone:=TRUE;
+	grippershell.isvalid:=FALSE;
+	targetindex:=targetindex+1;
+	IF targetindex>4 THEN
+		targetindex:=1;
+	END_IF;
+END_IF;]]></ST>
+    </Implementation>
+    <LineIds Name="fb_r1">
+      <LineId Id="9" Count="0" />
+      <LineId Id="26" Count="1" />
+      <LineId Id="32" Count="0" />
+      <LineId Id="31" Count="0" />
+      <LineId Id="28" Count="0" />
+      <LineId Id="34" Count="6" />
+      <LineId Id="42" Count="6" />
+      <LineId Id="41" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>
