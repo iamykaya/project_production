@@ -1,0 +1,12 @@
+﻿_Boot/
+_CompileInfo/
+_Libraries/
+*.tpy
+*.tmc
+*.tsproj.bak
+*.plcproj.bak
+*~u
+.vs/
+*.suo
+*.user
+*.sln.docstates

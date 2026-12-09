@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="fb1" Id="{a2ec6cb8-ac29-439c-9170-4c7dd646105b}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb1
+VAR_INPUT
+	enable:BOOL;
+	isoutputfull:BOOL;
+	
+END_VAR
+VAR_OUTPUT
+	outshell:shellst;
+	isbusy:BOOL;
+	
+END_VAR
+VAR
+	cycletimer:ton;
+	cycletime:TIME:=T#10S;
+	idcounter:UDINT:=0;
+	
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[cycletimer(
+	in:= enable AND (NOT isoutputfull) AND (NOT outshell.isvalid),
+	pt:=cycletime
+);
+isbusy:=cycletimer.IN AND (NOT cycletimer.Q);
+IF cycletimer.q THEN
+	idcounter:=idcounter+1;
+	outshell.shellid:=idcounter;
+	outshell.isvalid:=TRUE;
+	outshell.isok:=TRUE;
+	
+END_IF
+	]]></ST>
+    </Implementation>
+    <LineIds Name="fb1">
+      <LineId Id="9" Count="0" />
+      <LineId Id="27" Count="0" />
+      <LineId Id="30" Count="0" />
+      <LineId Id="33" Count="2" />
+      <LineId Id="38" Count="4" />
+      <LineId Id="37" Count="0" />
+      <LineId Id="31" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>
