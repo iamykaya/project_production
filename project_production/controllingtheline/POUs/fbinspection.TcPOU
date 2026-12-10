@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="fbinspection" Id="{4f1d421c-d500-46f6-9c7f-5e89f7e070e3}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fbinspection
+VAR_INPUT
+	enable:BOOL;
+	isoutputfull:BOOL;
+	
+END_VAR
+VAR_OUTPUT
+	outshell:shellst;
+	isready:BOOL;
+	isbusy:BOOL;
+	
+END_VAR
+VAR_IN_OUT
+	inshell:shellst;
+END_VAR
+VAR
+	cycletimer:ton;
+	cycletime:TIME:=T#8S;
+	
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[cycletimer(
+	in:=enable AND inshell.isvalid AND (NOT isoutputfull) AND (NOT outshell.isvalid),
+	pt:=cycletime
+);
+isbusy:=cycletimer.IN AND (NOT cycletimer.Q);
+
+IF cycletimer.Q THEN
+	outshell:=inshell;
+	outshell.isok:=TRUE;
+	inshell.isvalid:=FALSE;
+	
+END_IF;
+]]></ST>
+    </Implementation>
+    <LineIds Name="fbinspection">
+      <LineId Id="24" Count="0" />
+      <LineId Id="28" Count="2" />
+      <LineId Id="9" Count="0" />
+      <LineId Id="37" Count="0" />
+      <LineId Id="31" Count="1" />
+      <LineId Id="34" Count="2" />
+      <LineId Id="33" Count="0" />
+      <LineId Id="23" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

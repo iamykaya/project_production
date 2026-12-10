@@ -10,7 +10,7 @@
 		</System>
 		<Plc>
 			<Project GUID="{60340D9C-9AFC-4032-810C-B8F9E985B6E1}" Name="controllingtheline" PrjFilePath="controllingtheline\controllingtheline.plcproj" TmcFilePath="controllingtheline\controllingtheline.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="controllingtheline\controllingtheline.tmc" TmcHash="{F3612C6D-501A-D5B7-9EB6-AF291AE6D85B}">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="controllingtheline\controllingtheline.tmc" TmcHash="{2CA63299-CF00-D863-F5A8-BA5CB47914E8}">
 					<Name>controllingtheline Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Contexts>

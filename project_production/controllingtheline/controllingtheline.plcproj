@@ -26,10 +26,16 @@
     <Compile Include="POUs\fb1.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="POUs\fbinspection.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="POUs\fbMachining.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="POUs\fb_r1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\fb_r2.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="POUs\MAIN.TcPOU">

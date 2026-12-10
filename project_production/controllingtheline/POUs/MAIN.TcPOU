@@ -8,6 +8,9 @@ VAR
 	mstations:ARRAY[1..4] OF fbmachining;
 	minslots:ARRAY[1..4] OF shellst;
 	i :INT;
+	r02:fb_r2;
+	k01:fbinspection;
+	k01inslot:shellst;
 	
 END_VAR
 ]]></Declaration>
@@ -21,6 +24,11 @@ FOR i := 1 TO 4 DO
 	mstations[i](enable:=TRUE, isoutputfull:=FALSE, inshell:=minslots[i]);
 END_FOR;
 
+r02(enable:=TRUE, targetready:=k01.isready, sourceshell:=mstations[r02.sourceindex].outshell);
+IF r02.placedone THEN
+	k01inslot:=r02.placedshell;
+END_IF;
+k01(enable:=TRUE, isoutputfull:=TRUE, inshell:=k01inslot);
 ]]></ST>
     </Implementation>
     <LineIds Name="MAIN">
@@ -28,6 +36,8 @@ END_FOR;
       <LineId Id="18" Count="3" />
       <LineId Id="23" Count="3" />
       <LineId Id="7" Count="0" />
+      <LineId Id="40" Count="2" />
+      <LineId Id="44" Count="1" />
     </LineIds>
   </POU>
 </TcPlcObject>
